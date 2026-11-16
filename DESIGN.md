@@ -3,18 +3,18 @@ version: "0.4.0"
 name: Brutalist Shore
 description: >
   High-contrast, monospace-first, border-driven design system.
-  Two-axis theming: light/dark + neutral/surf.
-  Ocean personality lives in the accent color, not the background.
+  Two-axis theming: light/dark + sea/surf.
+  Ocean personality lives in the accent color and a blue-black night background.
 colors:
-  background: "#000"
-  surface: "#000"
-  surface-alt: "#000"
-  text: "#e0e0e0"
-  text-muted: "#999"
-  primary: "#fff"
-  secondary: "#ccc"
-  border: "#555"
-  border-focus: "#fff"
+  background: "#0c0e13"
+  surface: "#0c0e13"
+  surface-alt: "#0c0e13"
+  text: "#d6dce4"
+  text-muted: "#8b95a3"
+  primary: "#5eaab5"
+  secondary: "#7a9ea8"
+  border: "#56606e"
+  border-focus: "#5eaab5"
   success: "#4caf7d"
   warning: "#d4a030"
   error: "#cf5555"
@@ -114,18 +114,18 @@ components:
 
 Brutalist Shore. High-contrast, monospace-first, border-driven.
 
-Two-axis theming: light/dark controls the base palette, surf mode overlays warm sand accent. The ocean identity lives in the accent color choice, not the background. Structure comes from 1px borders, full monospace typography, dense layouts, and ASCII wave textures.
+Two-axis theming: light/dark controls the base palette, surf mode overlays a warm sand accent. Sea is the default: the Deep Sea Terminal teal and blue carry over as accents, and the dark theme keeps its blue-black background. Structure comes from 1px borders, full monospace typography, dense layouts, and wave textures.
 
 ## Colors
 
-Binary contrast as the foundation. Four theme combos via two axes:
+High contrast as the foundation. Four theme combos via two axes:
 
-- **Dark + Neutral:** Black bg, white text/accent, grey borders. Maximum contrast.
+- **Dark + Sea (default, Night Dive):** Blue-black (#0c0e13) bg, teal (#5eaab5) accent, cool grey borders.
 - **Dark + Surf:** Black bg, warm sand (#d4b483) accent, warm borders. Beach at night.
-- **Light + Neutral:** White bg, black text/accent, grey borders. Clean binary.
+- **Light + Sea (Day Beach):** White bg, ocean blue (#0077a8) accent, cool grey borders.
 - **Light + Surf:** Parchment (#faf6f0) bg, dark sand (#8b6914) accent, warm borders.
 
-All text/bg pairings pass WCAG AA (4.5:1 minimum). Status colors (success, warning, error, info) remain constant across all combos.
+Text, muted text, and accent pass WCAG AA (4.5:1) on the background in every combo. Borders reach 3:1, the WCAG minimum for component boundaries. Status colors (success, warning, error, info) remain constant across all combos.
 
 ## Typography
 
@@ -152,7 +152,11 @@ Zero corners. All radius tokens are 0. No rounded elements anywhere.
 
 **Bracket navigation** (`ds-nav-bracket`): Wraps child links in `[LINK]` brackets with hover underline. The primary navigation pattern.
 
-**ASCII waves** (`ds-ascii-waves`): Breathing drift animation using tilde/dot/caret/underscore characters. Four rows at independent speeds. Respects prefers-reduced-motion.
+**ASCII waves** (`ds-ascii-waves`): Breathing drift animation using tilde/dot/caret/underscore characters. Six rows at independent speeds, plus optional foam particles. Respects prefers-reduced-motion. The default wave texture.
+
+**Pixel waves** (`ds-pixel-waves`, `ds-pixel-waves-animated`): 8px pixel texture masked into a wave shape, tinted by the accent. For surfaces where text glyphs would compete with content. Respects prefers-reduced-motion.
+
+**Deprecated** (`ds-panel`, `ds-panel-accent`, `ds-glass`, `ds-text-glow`, `ds-crt-glow`, `ds-bioluminescent`, `ds-sans`): still shipped in v0.4.x for existing consumers, removed in v0.5.0. Do not use them in new code.
 
 **Terminal decorators** (`ds-prefix`, `ds-bracket`, `ds-cursor-blink`): TUI-style text prefixes and indicators.
 
@@ -174,6 +178,7 @@ Zero corners. All radius tokens are 0. No rounded elements anywhere.
 - Use `rounded-full`, `rounded-2xl`, or any border-radius
 - Use gradients, shadows, or backdrop-blur
 - Use background color shifts for panel elevation (borders only)
+- Use deprecated utilities in new code
 - Use `whileHover={{ scale }}` or `whileTap={{ scale }}`
 - Hardcode color values (use tokens)
 - Use emojis or decorative icons

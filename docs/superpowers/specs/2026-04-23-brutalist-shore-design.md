@@ -8,6 +8,15 @@
 
 v0.4.0 replaces the "Deep Sea Terminal" visual identity with "Brutalist Shore" -- a high-contrast, monospace-first, border-driven aesthetic inspired by code.storage. The ocean/beach personality shifts from atmospheric backgrounds to accent color choice via a two-axis theme system.
 
+## Revision 2026-11-16
+
+The first draft dropped what made the Deep Sea Terminal recognizable. This revision keeps the brutalist structure and brings those parts back:
+
+- **Sea replaces Neutral as the default accent.** The Deep Sea teal (`#5eaab5`) and blue (`#0077a8`) become the accents. The dark theme keeps the blue-black background (`#0c0e13`) instead of pure black. The black-and-white neutral combo is dropped.
+- **Pixel waves stay** as a supported utility next to ASCII waves.
+- **Removed utilities become deprecated aliases** (`src/utilities/deprecated.css`) until v0.5.0. finance-app and github-years-comparison use `ds-glass`, `ds-text-glow`, and `ds-crt-glow`, so deleting them in v0.4.0 would break those apps.
+- **Surf borders raised to 3:1.** The draft table listed 3.1:1 and 4.2:1, but `#3d3833` on `#000` measures 1.8:1 and `#b5a48a` on `#faf6f0` measures 2.3:1.
+
 ## Versioning
 
 - Current HEAD is tagged `v0.3.0`
@@ -21,16 +30,16 @@ v0.4.0 replaces the "Deep Sea Terminal" visual identity with "Brutalist Shore" -
 Two independent axes control the visual output:
 
 - **Axis 1 -- Brightness:** `data-theme="dark"` (default) or `data-theme="light"`
-- **Axis 2 -- Warmth:** `data-surf` attribute present or absent
+- **Axis 2 -- Warmth:** `data-surf` attribute absent (sea, default) or present (sand)
 
 This produces 4 combinations:
 
 | Combination | Background | Text | Muted | Border | Accent |
 |---|---|---|---|---|---|
-| Dark + Neutral (default) | `#000000` | `#e0e0e0` | `#999999` | `#555555` | `#ffffff` |
-| Dark + Surf | `#000000` | `#e0e0e0` | `#8a8580` | `#3d3833` | `#d4b483` |
-| Light + Neutral | `#ffffff` | `#1a1a1a` | `#666666` | `#999999` | `#000000` |
-| Light + Surf | `#faf6f0` | `#1a1a1a` | `#6b6560` | `#b5a48a` | `#8b6914` |
+| Dark + Sea (default) | `#0c0e13` | `#d6dce4` | `#8b95a3` | `#56606e` | `#5eaab5` |
+| Dark + Surf | `#000000` | `#e0e0e0` | `#8a8580` | `#625a51` | `#d4b483` |
+| Light + Sea | `#ffffff` | `#14202c` | `#56636f` | `#8794a0` | `#0077a8` |
+| Light + Surf | `#faf6f0` | `#1a1a1a` | `#6b6560` | `#958568` | `#8b6914` |
 
 Additional tokens per combo:
 
@@ -42,7 +51,7 @@ Additional tokens per combo:
 ### CSS Layering
 
 ```
-:root                           -> dark-neutral (base)
+:root                           -> dark-sea (base)
 [data-theme="light"]            -> flips base palette
 [data-surf]                     -> overlays warm sand on active base
 [data-theme="light"][data-surf] -> combines both
@@ -84,6 +93,8 @@ All `--ds-*` token names remain unchanged. Only values change per axis:
 - All shadow tokens set to none (`--ds-shadow-*: none`)
 
 ### Removed Utilities
+
+Superseded by the 2026-11-16 revision: every class below except `ds-pixel-waves` ships as a deprecated alias in v0.4.x and is removed in v0.5.0. `ds-pixel-waves` and `ds-pixel-waves-animated` stay supported.
 
 - `ds-panel` -- deleted (was surface bg + border + radius)
 - `ds-panel-accent` -- deleted
@@ -193,11 +204,11 @@ All existing form class names kept. Visual redesign:
 
 ## WCAG Compliance
 
-All text/background pairings pass WCAG AA (4.5:1 minimum):
+Text, muted, and accent pass WCAG AA (4.5:1). Borders meet the 3:1 non-text minimum (WCAG 1.4.11). Values computed with the WCAG 2.x relative luminance formula:
 
-| Pairing | Dark-Neutral | Dark-Surf | Light-Neutral | Light-Surf |
+| Pairing | Dark-Sea | Dark-Surf | Light-Sea | Light-Surf |
 |---|---|---|---|---|
-| Text on bg | 14.7:1 | 14.7:1 | 15.3:1 | 13.1:1 |
-| Muted on bg | 10.4:1 | 4.8:1 | 6.3:1 | 5.1:1 |
-| Accent on bg | 21:1 | 8.3:1 | 21:1 | 5.8:1 |
-| Border on bg | 3.9:1 | 3.1:1 | 5.6:1 | 4.2:1 |
+| Text on bg | 14.0:1 | 15.9:1 | 16.5:1 | 16.2:1 |
+| Muted on bg | 6.4:1 | 5.7:1 | 6.2:1 | 5.3:1 |
+| Accent on bg | 7.3:1 | 10.7:1 | 5.0:1 | 4.7:1 |
+| Border on bg | 3.0:1 | 3.1:1 | 3.1:1 | 3.3:1 |
