@@ -1,4 +1,6 @@
-/* Design System - Pixel Wave Texture */
+/* Design System - Pixel Wave Texture
+ * Alternative to ds-ascii-waves for surfaces that should not use text glyphs.
+ */
 
 /* stylelint-disable property-no-vendor-prefix */
 @layer utilities {

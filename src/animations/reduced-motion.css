@@ -1,0 +1,14 @@
+/* Design System - Reduced Motion (Brutalist Shore v0.4.0)
+ *
+ * Motion is optional. When the user asks the system for less motion, entrance
+ * animations stop firing and elements keep their final state. Looping textures
+ * carry the same guard next to their own keyframes.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ds-fade-in,
+  .animate-ds-slide-up,
+  .animate-ds-slide-down {
+    animation: none;
+  }
+}

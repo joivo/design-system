@@ -1,0 +1,76 @@
+/* Design System - Deprecated Utilities
+ *
+ * Kept in v0.4.x so existing consumers keep rendering. Removed in v0.5.0.
+ * Replacements:
+ *   ds-panel, ds-panel-accent -> border utilities on the page background
+ *   ds-glass                  -> solid var(--ds-background)
+ *   ds-text-glow              -> color: var(--ds-primary)
+ *   ds-crt-glow               -> border: 1px solid var(--ds-border-focus)
+ *   ds-bioluminescent         -> ds-dot ds-dot-primary
+ *   ds-sans                   -> no replacement; the system is monospace
+ */
+
+/* stylelint-disable property-no-vendor-prefix */
+@layer utilities {
+  .ds-panel {
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-md);
+  }
+
+  .ds-panel-accent {
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-left: 2px solid var(--ds-primary);
+    border-radius: var(--ds-radius-md);
+  }
+
+  .ds-glass {
+    background: color-mix(in srgb, var(--ds-background) 70%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .ds-text-glow {
+    color: var(--ds-primary);
+    text-shadow: 0 0 20px color-mix(in srgb, var(--ds-primary) 20%, transparent);
+  }
+
+  [data-theme='light'] .ds-text-glow {
+    text-shadow: none;
+  }
+
+  .ds-crt-glow {
+    box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ds-primary) 15%, transparent);
+  }
+
+  [data-theme='light'] .ds-crt-glow {
+    box-shadow: 0 0 4px 0 color-mix(in srgb, var(--ds-primary) 10%, transparent);
+  }
+
+  .ds-bioluminescent {
+    position: relative;
+  }
+
+  .ds-bioluminescent::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--ds-primary);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--ds-primary) 30%, transparent);
+    top: 4px;
+    right: 4px;
+    pointer-events: none;
+  }
+
+  [data-theme='light'] .ds-bioluminescent::after {
+    box-shadow: none;
+  }
+
+  .ds-sans {
+    font-family: Inter, system-ui, sans-serif;
+  }
+}
+/* stylelint-enable property-no-vendor-prefix */

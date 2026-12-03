@@ -3,7 +3,7 @@
 [![CI](https://github.com/joivo/design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/joivo/design-system/actions/workflows/ci.yml)
 [![Showcase](https://github.com/joivo/design-system/actions/workflows/pages.yml/badge.svg)](https://joivo.github.io/design-system/)
 
-Framework-agnostic CSS design tokens, utilities, and animations. "Deep Sea Terminal" visual identity -- same ocean, different hour.
+Framework-agnostic CSS design tokens, utilities, and animations. "Brutalist Shore" visual identity: monospace, 1px borders, zero radius, and the Deep Sea Terminal palette as the default accent.
 
 Pure CSS. No JavaScript runtime. Works with React, Vue, Svelte, plain HTML, or anything that can import a CSS file.
 
@@ -20,7 +20,7 @@ npm install github:joivo/design-system
 Pin to a specific version:
 
 ```bash
-npm install github:joivo/design-system#v0.2.0
+npm install github:joivo/design-system#v0.4.0
 ```
 
 Or in `package.json`:
@@ -93,20 +93,20 @@ All tokens are CSS custom properties prefixed with `--ds-`.
 
 ### Colors
 
-| Token | Dark (Night Dive) | Light (Day Beach) |
-|---|---|---|
-| `--ds-background` | `#0a1520` | `#faf6f0` |
-| `--ds-surface` | `#152838` | `#ffffff` |
-| `--ds-surface-alt` | `#102030` | `#f0e8d8` |
-| `--ds-text` | `#b0c4d4` | `#2c3e50` |
-| `--ds-text-muted` | `#3a6a80` | `#8a9aaa` |
-| `--ds-primary` | `#00bcd4` | `#0077a8` |
-| `--ds-secondary` | `#80cbc4` | `#5ba4b5` |
-| `--ds-border` | `#264a60` | `#e0d4b8` |
-| `--ds-success` | `#00e676` | `#2e7d32` |
-| `--ds-warning` | `#ffc107` | `#f57f17` |
-| `--ds-error` | `#ff5252` | `#c62828` |
-| `--ds-info` | `#29b6f6` | `#0277bd` |
+Values per theme combo. `data-theme="light"` switches brightness; `data-surf` switches the accent from sea to sand.
+
+| Token | Dark + Sea (default) | Dark + Surf | Light + Sea | Light + Surf |
+|---|---|---|---|---|
+| `--ds-background` | `#0c0e13` | `#000000` | `#ffffff` | `#faf6f0` |
+| `--ds-surface`, `--ds-surface-alt` | same as background | same as background | same as background | same as background |
+| `--ds-text` | `#d6dce4` | `#e0e0e0` | `#14202c` | `#1a1a1a` |
+| `--ds-text-muted` | `#8b95a3` | `#8a8580` | `#56636f` | `#6b6560` |
+| `--ds-primary` | `#5eaab5` | `#d4b483` | `#0077a8` | `#8b6914` |
+| `--ds-secondary` | `#7a9ea8` | `#b89a6a` | `#005f87` | `#6b5010` |
+| `--ds-border` | `#56606e` | `#625a51` | `#8794a0` | `#958568` |
+| `--ds-border-focus` | `#5eaab5` | `#d4b483` | `#0077a8` | `#8b6914` |
+
+Status colors (`--ds-success`, `--ds-warning`, `--ds-error`, `--ds-info`), finance colors, the chart palette, and GitHub contribution colors are listed in `src/tokens/colors.css`.
 
 ### Spacing
 
@@ -121,28 +121,17 @@ All tokens are CSS custom properties prefixed with `--ds-`.
 
 ### Border Radius
 
-| Token | Value |
-|---|---|
-| `--ds-radius-none` | 0px |
-| `--ds-radius-sm` | 2px |
-| `--ds-radius-md` | 4px |
-| `--ds-radius-lg` | 6px |
-| `--ds-radius-xl` | 8px |
+All `--ds-radius-*` tokens (`none`, `sm`, `md`, `lg`, `xl`) are `0px`. All `--ds-shadow-*` tokens are `none`.
 
 ## Utility Classes
 
 | Class | Description |
 |---|---|
-| `ds-panel` | Surface background + border + rounded corners |
-| `ds-panel-accent` | Panel with primary-colored left border |
-| `ds-glass` | Glassmorphism (70% bg + backdrop blur) |
-| `ds-text-glow` | Primary color with glow text-shadow |
-| `ds-mono` | Monospace font stack (JetBrains Mono) |
-| `ds-sans` | Sans-serif font stack (Inter) |
+| `ds-mono` | Monospace font stack. The system is monospace by default and ships no webfont |
 | `ds-prefix` | Terminal-style `> ` prefix |
 | `ds-bracket` | Wraps content in `[ ]` |
+| `ds-nav-bracket` | Navigation where each link renders as `[LINK]` |
 | `ds-dot` | 6px status dot (variants: `-success`, `-warning`, `-error`, `-primary`) |
-| `ds-crt-glow` | CRT-style box glow |
 | `ds-grid-bordered` | Container with bordered children |
 | `ds-container` | Centered max-width container |
 | `ds-custom-scrollbar` | Minimal 4px scrollbar |
@@ -150,9 +139,23 @@ All tokens are CSS custom properties prefixed with `--ds-`.
 | `ds-kbd` | Keyboard shortcut display |
 | `ds-row-hover` | Row highlight on hover |
 | `ds-cursor-blink` | Blinking cursor `\|` |
-| `ds-pixel-waves` | 8px grid pixel wave texture at element bottom (static) |
-| `ds-pixel-waves-animated` | Add to `ds-pixel-waves` for slow horizontal drift animation |
-| `ds-bioluminescent` | Decorative accent dot with subtle glow (dark only) |
+| `ds-btn`, `ds-input`, `ds-select`, `ds-field`, `ds-table`, `ds-segmented` | Form, table, and control elements |
+| `ds-ascii-waves` | Animated ASCII sea. Children: up to six `.wave` rows and optional `.foam` spans |
+| `ds-pixel-waves` | 8px pixel wave texture at element bottom (static) |
+| `ds-pixel-waves-animated` | Add to `ds-pixel-waves` for slow horizontal drift |
+
+### Deprecated
+
+Still shipped in v0.4.x so existing consumers keep rendering. Removed in v0.5.0.
+
+| Class | Replacement |
+|---|---|
+| `ds-panel`, `ds-panel-accent` | Border utilities on the page background |
+| `ds-glass` | Solid `var(--ds-background)` |
+| `ds-text-glow` | `color: var(--ds-primary)` |
+| `ds-crt-glow` | `border: 1px solid var(--ds-border-focus)` |
+| `ds-bioluminescent` | `ds-dot ds-dot-primary` |
+| `ds-sans` | None; the system is monospace |
 
 ## Animations
 
@@ -164,12 +167,11 @@ All tokens are CSS custom properties prefixed with `--ds-`.
 
 ## Themes
 
-"Same ocean, different hour." Dark is the Night Dive (default). Light is the Day Beach.
-
-Toggle by setting `data-theme="light"` on the root element:
+Two independent axes on the root element:
 
 ```js
-document.documentElement.setAttribute('data-theme', 'light');
+document.documentElement.setAttribute('data-theme', 'light'); // brightness: dark (default) or light
+document.documentElement.setAttribute('data-surf', '');        // accent: sea (default) or sand
 ```
 
 ## Architecture

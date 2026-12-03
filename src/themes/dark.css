@@ -23,8 +23,8 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--ds-primary);
-    outline-offset: 1px;
+    outline: 2px solid var(--ds-primary);
+    outline-offset: 2px;
   }
 
   .tabular-nums {
