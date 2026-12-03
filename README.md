@@ -127,7 +127,7 @@ All `--ds-radius-*` tokens (`none`, `sm`, `md`, `lg`, `xl`) are `0px`. All `--ds
 
 | Class | Description |
 |---|---|
-| `ds-mono` | Monospace font stack (JetBrains Mono). The system is monospace by default |
+| `ds-mono` | Monospace font stack. The system is monospace by default and ships no webfont |
 | `ds-prefix` | Terminal-style `> ` prefix |
 | `ds-bracket` | Wraps content in `[ ]` |
 | `ds-nav-bracket` | Navigation where each link renders as `[LINK]` |

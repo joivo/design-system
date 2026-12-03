@@ -23,25 +23,25 @@ colors:
   expense: "#cf5555"
 typography:
   h1:
-    fontFamily: JetBrains Mono
+    fontFamily: Mono (platform stack)
     fontSize: 1.75rem
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: -0.02em
   h2:
-    fontFamily: JetBrains Mono
+    fontFamily: Mono (platform stack)
     fontSize: 1.375rem
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: -0.02em
   h3:
-    fontFamily: JetBrains Mono
+    fontFamily: Mono (platform stack)
     fontSize: 1.125rem
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: -0.02em
   body:
-    fontFamily: JetBrains Mono
+    fontFamily: Mono (platform stack)
     fontSize: 15px
     lineHeight: 1.6
     letterSpacing: 0.01em
@@ -127,13 +127,24 @@ High contrast as the foundation. Four theme combos via two axes:
 
 Text, muted text, and accent pass WCAG AA (4.5:1) on the background in every combo. Borders reach 3:1, the WCAG minimum for component boundaries. Status colors (success, warning, error, info) remain constant across all combos.
 
+## Motion and focus
+
+- Every animation class honours `prefers-reduced-motion: reduce`. Entrance and looping animations stop and elements keep their final state.
+- Keyboard focus draws a 2px `--ds-primary` outline with a 2px offset, from `:focus-visible`, so clicking with the mouse does not show it.
+
 ## Typography
 
-Full monospace. JetBrains Mono everywhere.
+Full monospace, no webfont. The system uses the platform monospace stack:
 
-- **Body:** JetBrains Mono, 15px, line-height 1.6.
-- **Headings:** JetBrains Mono, semibold. h1 at 1.75rem down to h6 at 0.8125rem.
-- **Form inputs:** JetBrains Mono, 14px.
+```
+'JetBrains Mono', 'Fira Code', ui-monospace, monospace
+```
+
+JetBrains Mono leads the stack, so a machine that has it installed renders with it. Everywhere else the platform monospace takes over: SF Mono or Menlo on macOS, Consolas on Windows, DejaVu Sans Mono on Linux. Nothing is fetched over the network, so text paints on the first frame.
+
+- **Body:** 15px, line-height 1.6.
+- **Headings:** semibold. h1 at 1.75rem down to h6 at 0.8125rem.
+- **Form inputs:** 14px.
 - No sans-serif in the system. `ds-mono` utility kept for backward compat (no-op).
 
 ## Layout & Spacing

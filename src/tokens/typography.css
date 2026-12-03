@@ -1,6 +1,9 @@
-/* Design System - Typography Tokens (Brutalist Shore v0.4.0) */
-
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Design System - Typography Tokens (Brutalist Shore v0.4.0)
+ *
+ * The design system ships no webfont. It uses the platform monospace stack,
+ * so pages render immediately with no third-party request. JetBrains Mono
+ * stays first in the stack for machines that already have it installed.
+ */
 
 @layer base {
   body {
