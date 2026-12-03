@@ -76,7 +76,8 @@ All `--ds-*` token names remain unchanged. Only values change per axis:
 
 ## Typography
 
-- **Full monospace everywhere:** JetBrains Mono for body, headings, UI, navigation
+- **Full monospace everywhere:** the platform monospace stack for body, headings, UI, navigation
+- No webfont is shipped or fetched; JetBrains Mono leads the stack on machines that have it
 - Inter removed from the font stack entirely
 - No forced `text-transform: uppercase` in DS -- consumers apply as needed
 - Heading size scale unchanged: h1=1.75rem, h2=1.5rem, h3=1.25rem, h4=1rem, h5=0.875rem, h6=0.8125rem
